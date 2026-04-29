@@ -79,6 +79,7 @@
   },
   "equipment": {
     "title": "Equipment",
+    "equipmentDescription": "Manage your rental equipment inventory",
     "addEquipment": "Add Equipment",
     "editEquipment": "Edit Equipment",
     "equipmentName": "Equipment Name",
@@ -93,7 +94,12 @@
     "lastMaintenance": "Last Maintenance",
     "nextMaintenance": "Next Maintenance",
     "deleteEquipment": "Delete Equipment",
-    "deleteConfirm": "Are you sure you want to delete this equipment?"
+    "deleteConfirm": "Are you sure you want to delete this equipment?",
+    "invalidEquipmentData": "Invalid equipment data",
+    "addEquipmentSuccess": "Equipment added successfully",
+    "showing": "Showing",
+    "of": "of",
+    "noResults": "No equipment found"
   },
   "customers": {
     "title": "Customers",

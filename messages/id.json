@@ -79,6 +79,7 @@
   },
   "equipment": {
     "title": "Peralatan",
+    "equipmentDescription": "Kelola inventaris peralatan rental Anda",
     "addEquipment": "Tambah Peralatan",
     "editEquipment": "Edit Peralatan",
     "equipmentName": "Nama Peralatan",
@@ -93,7 +94,12 @@
     "lastMaintenance": "Perawatan Terakhir",
     "nextMaintenance": "Perawatan Berikutnya",
     "deleteEquipment": "Hapus Peralatan",
-    "deleteConfirm": "Apakah Anda yakin ingin menghapus peralatan ini?"
+    "deleteConfirm": "Apakah Anda yakin ingin menghapus peralatan ini?",
+    "invalidEquipmentData": "Data peralatan tidak valid",
+    "addEquipmentSuccess": "Peralatan berhasil ditambahkan",
+    "showing": "Menampilkan",
+    "of": "dari",
+    "noResults": "Tidak ada peralatan ditemukan"
   },
   "customers": {
     "title": "Pelanggan",
