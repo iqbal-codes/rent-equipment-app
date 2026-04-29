@@ -1,30 +1,39 @@
 export type BookingStatus = "draft" | "quoted" | "confirmed" | "cancelled";
 export type PickupStatus = "not_picked_up" | "picked_up";
-export type ReturnStatus = "not_returned" | "late" | "returned" | "damaged_lost";
-export type InvoiceStatus = "draft" | "sent" | "accepted" | "paid" | "cancelled";
+export type ReturnStatus =
+  | "not_returned"
+  | "late"
+  | "returned"
+  | "damaged_lost";
+export type InvoiceStatus =
+  | "draft"
+  | "sent"
+  | "accepted"
+  | "paid"
+  | "cancelled";
 
 const bookingTransitions: Record<BookingStatus, BookingStatus[]> = {
   draft: ["quoted", "cancelled"],
   quoted: ["confirmed", "cancelled"],
   confirmed: ["cancelled"],
-  cancelled: []
+  cancelled: [],
 };
 const pickupTransitions: Record<PickupStatus, PickupStatus[]> = {
   not_picked_up: ["picked_up"],
-  picked_up: []
+  picked_up: [],
 };
 const returnTransitions: Record<ReturnStatus, ReturnStatus[]> = {
   not_returned: ["late", "returned", "damaged_lost"],
   late: ["returned", "damaged_lost"],
   returned: [],
-  damaged_lost: []
+  damaged_lost: [],
 };
 const invoiceTransitions: Record<InvoiceStatus, InvoiceStatus[]> = {
   draft: ["sent", "cancelled"],
   sent: ["accepted", "cancelled"],
   accepted: ["paid", "cancelled"],
   paid: [],
-  cancelled: []
+  cancelled: [],
 };
 
 export function canChangeBookingStatus(from: BookingStatus, to: BookingStatus) {

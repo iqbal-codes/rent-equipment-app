@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { canChangeBookingStatus, canChangePickupStatus, canChangeReturnStatus } from "./status";
+import {
+  canChangeBookingStatus,
+  canChangePickupStatus,
+  canChangeReturnStatus,
+} from "./status";
 
 describe("booking status transitions", () => {
   it("allows draft to quoted", () => {

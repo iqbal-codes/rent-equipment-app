@@ -8,8 +8,8 @@ describe("periodsOverlap", () => {
         new Date("2026-05-01T09:00:00.000Z"),
         new Date("2026-05-03T09:00:00.000Z"),
         new Date("2026-05-02T09:00:00.000Z"),
-        new Date("2026-05-04T09:00:00.000Z")
-      )
+        new Date("2026-05-04T09:00:00.000Z"),
+      ),
     ).toBe(true);
   });
 
@@ -19,8 +19,8 @@ describe("periodsOverlap", () => {
         new Date("2026-05-01T09:00:00.000Z"),
         new Date("2026-05-02T09:00:00.000Z"),
         new Date("2026-05-02T09:00:00.000Z"),
-        new Date("2026-05-03T09:00:00.000Z")
-      )
+        new Date("2026-05-03T09:00:00.000Z"),
+      ),
     ).toBe(false);
   });
 });
@@ -31,7 +31,7 @@ describe("canBookEquipment", () => {
       equipmentStatus: "maintenance",
       requestedStart: new Date("2026-05-01T09:00:00.000Z"),
       requestedEnd: new Date("2026-05-02T09:00:00.000Z"),
-      existingBookings: []
+      existingBookings: [],
     });
     expect(result).toEqual({ ok: false, reason: "equipment_unavailable" });
   });
@@ -45,9 +45,9 @@ describe("canBookEquipment", () => {
         {
           rentalStart: new Date("2026-05-01T09:00:00.000Z"),
           rentalEnd: new Date("2026-05-04T09:00:00.000Z"),
-          bookingStatus: "confirmed"
-        }
-      ]
+          bookingStatus: "confirmed",
+        },
+      ],
     });
     expect(result).toEqual({ ok: false, reason: "booking_overlap" });
   });
