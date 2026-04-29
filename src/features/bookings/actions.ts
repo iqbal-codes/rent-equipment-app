@@ -6,11 +6,12 @@ import { z } from "zod";
 import { db } from "@/db/client";
 import { bookingItems, bookings, customers, equipment } from "@/db/schema";
 
+const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
 const createBookingSchema = z.object({
   customerId: z.string().uuid(),
   equipmentIds: z.array(z.string().uuid()).min(1),
-  startDate: z.string().datetime(),
-  endDate: z.string().datetime(),
+  startDate: z.string().regex(dateRegex),
+  endDate: z.string().regex(dateRegex),
   notes: z.string().optional(),
 });
 

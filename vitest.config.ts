@@ -7,7 +7,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    exclude: ["**/db/queries/bookings.test.ts"],
+    exclude: [],
   },
   resolve: {
     alias: {
