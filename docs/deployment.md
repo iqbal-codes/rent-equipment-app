@@ -1,0 +1,124 @@
+# Deployment Guide
+
+## Prerequisites
+
+- Docker and Docker Compose
+- VPS with at least 1GB RAM and 10GB storage
+- Domain name (optional, for production SSL)
+
+## Environment Variables
+
+Create a `.env` file with the following variables:
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://postgres:postgres@db:5432/rentalops` |
+| `SETUP_TOKEN` | Secret token for initial admin setup | Generate a secure random string |
+| `BETTER_AUTH_SECRET` | Secret key for Better Auth session encryption | Generate a 32+ character random string |
+
+Generate secure secrets:
+
+```bash
+openssl rand -base64 32
+```
+
+## Build & Run
+
+```bash
+docker compose up -d
+```
+
+This starts both the app and database containers.
+
+## Database Migrations
+
+After the containers are running, execute migrations:
+
+```bash
+docker compose exec app npm run db:migrate
+```
+
+## First Admin Setup
+
+1. Visit `http://your-domain:3000/id/setup`
+2. Enter the `SETUP_TOKEN` value you set in your environment
+3. Create the first admin account with email and password
+
+## SSL/TLS
+
+For production deployments, use a reverse proxy (Caddy, Nginx) in front of the Docker containers:
+
+```nginx
+# Nginx example
+server {
+    listen 443 ssl;
+    server_name your-domain.com;
+
+    ssl_certificate /path/to/cert.pem;
+    ssl_certificate_key /path/to/key.pem;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
+Or use Caddy for automatic HTTPS:
+
+```caddy
+# Caddyfile
+your-domain.com {
+    reverse_proxy localhost:3000
+}
+```
+
+## Troubleshooting
+
+### Container fails to start
+
+Check logs:
+
+```bash
+docker compose logs app
+```
+
+### Database connection errors
+
+Ensure the `db` container is healthy:
+
+```bash
+docker compose ps
+docker compose logs db
+```
+
+### Migrations fail
+
+Run migrations manually:
+
+```bash
+docker compose exec app npm run db:migrate
+```
+
+### Reset database
+
+To completely reset the database:
+
+```bash
+docker compose down -v
+docker compose up -d
+docker compose exec app npm run db:migrate
+```
+
+## Updating
+
+```bash
+docker compose pull
+docker compose up -d --build
+docker compose exec app npm run db:migrate
+```
