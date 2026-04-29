@@ -6,11 +6,11 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./src/test/setup.ts"]
+    setupFiles: ["./src/test/setup.ts"],
   },
   resolve: {
     alias: {
-      "@": new URL("./src", import.meta.url).pathname
-    }
-  }
+      "@": new URL("./src", import.meta.url).pathname,
+    },
+  },
 });
