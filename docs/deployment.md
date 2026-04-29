@@ -12,9 +12,14 @@ Create a `.env` file with the following variables:
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://postgres:postgres@db:5432/rentalops` |
-| `SETUP_TOKEN` | Secret token for initial admin setup | Generate a secure random string |
+| `DATABASE_URL` | PostgreSQL connection string for app runtime | `postgresql://app_runtime_user:password@host/database?sslmode=require` |
+| `MIGRATION_DATABASE_URL` | Separate privileged connection for migrations | `postgresql://migration_owner_user:password@host/database?sslmode=require` |
 | `BETTER_AUTH_SECRET` | Secret key for Better Auth session encryption | Generate a 32+ character random string |
+| `BETTER_AUTH_URL` | Public URL of the application | `http://localhost:3000` |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Trusted origins for CORS | `http://localhost:3000` |
+| `SETUP_TOKEN` | Secret token for initial admin setup | Generate a secure random string |
+| `NEXT_PUBLIC_APP_URL` | Public URL for client-side code | `http://localhost:3000` |
+| `NODE_ENV` | Environment mode (set to `production` in docker-compose) | `production` |
 
 Generate secure secrets:
 

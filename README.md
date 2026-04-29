@@ -4,12 +4,14 @@ Admin-only equipment rental management for Indonesian small businesses.
 
 ## Tech Stack
 
-- **Framework**: Next.js (App Router)
-- **Database**: PostgreSQL with Drizzle ORM
+- **Framework**: Next.js 16 (App Router)
+- **Database**: Neon Serverless Postgres with Drizzle ORM
 - **Auth**: Better Auth
 - **UI**: shadcn/ui + Tailwind CSS
 - **Internationalization**: next-intl (Indonesian-first)
 - **Forms**: TanStack Form + Zod
+- **Linting/Formatting**: Biome
+- **URL State**: nuqs
 
 ## Quick Start
 
