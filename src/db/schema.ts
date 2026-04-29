@@ -77,6 +77,7 @@ export const bookingStatusEnum = pgEnum("booking_status", [
   "quoted",
   "confirmed",
   "cancelled",
+  "completed",
 ]);
 export const pickupStatusEnum = pgEnum("pickup_status", [
   "not_picked_up",

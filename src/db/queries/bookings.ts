@@ -15,7 +15,7 @@ export type BookingRow = {
   equipmentNames: string[];
   startDate: Date;
   endDate: Date;
-  status: "draft" | "quoted" | "confirmed" | "cancelled";
+  status: "draft" | "quoted" | "confirmed" | "cancelled" | "completed";
   totalPrice: number;
   createdAt: Date;
 };

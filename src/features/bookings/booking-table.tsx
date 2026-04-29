@@ -28,7 +28,7 @@ type BookingRow = {
   equipmentNames: string[];
   startDate: Date;
   endDate: Date;
-  status: "draft" | "quoted" | "confirmed" | "cancelled";
+  status: "draft" | "quoted" | "confirmed" | "cancelled" | "completed";
   totalPrice: number;
   createdAt: Date;
 };
@@ -46,6 +46,7 @@ const statusColors = {
   quoted: "secondary" as const,
   confirmed: "default" as const,
   cancelled: "destructive" as const,
+  completed: "default" as const,
 };
 
 export function BookingTable({
