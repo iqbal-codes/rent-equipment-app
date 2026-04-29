@@ -50,7 +50,12 @@
     "setupToken": "Token setup",
     "setupTokenInvalid": "Token setup tidak valid.",
     "signIn": "Masuk",
-    "createAdmin": "Buat admin"
+    "createAdmin": "Buat admin",
+    "invalidCredentials": "Email atau kata sandi tidak valid.",
+    "signInFailed": "Gagal masuk.",
+    "adminAlreadyExists": "Admin pertama sudah dibuat.",
+    "invalidAdminData": "Data admin pertama tidak valid.",
+    "invalidSetupToken": "Token setup tidak valid."
   },
   "navigation": {
     "dashboard": "Dashboard",

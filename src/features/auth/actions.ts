@@ -3,6 +3,7 @@
 import { count } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db/client";
 import { user } from "@/db/schema";
@@ -18,12 +19,13 @@ const credentialsSchema = z.object({
 export type AuthActionState = { ok: true } | { ok: false; message: string };
 
 export async function signInAction(input: unknown): Promise<AuthActionState> {
+  const t = await getTranslations("auth");
   const parsed = credentialsSchema
     .omit({ name: true, setupToken: true })
     .safeParse(input);
 
   if (!parsed.success) {
-    return { ok: false, message: "Email atau kata sandi tidak valid." };
+    return { ok: false, message: t("invalidCredentials") };
   }
 
   const result = await auth.api.signInEmail({
@@ -32,7 +34,7 @@ export async function signInAction(input: unknown): Promise<AuthActionState> {
   });
 
   if (!result) {
-    return { ok: false, message: "Gagal masuk." };
+    return { ok: false, message: t("signInFailed") };
   }
 
   redirect("/id");
@@ -41,10 +43,11 @@ export async function signInAction(input: unknown): Promise<AuthActionState> {
 export async function createFirstStaffAction(
   input: unknown,
 ): Promise<AuthActionState> {
+  const t = await getTranslations("auth");
   const [{ total }] = await db.select({ total: count() }).from(user);
 
   if (total > 0) {
-    return { ok: false, message: "Admin pertama sudah dibuat." };
+    return { ok: false, message: t("adminAlreadyExists") };
   }
 
   const parsed = credentialsSchema
@@ -52,11 +55,11 @@ export async function createFirstStaffAction(
     .safeParse(input);
 
   if (!parsed.success) {
-    return { ok: false, message: "Data admin pertama tidak valid." };
+    return { ok: false, message: t("invalidAdminData") };
   }
 
   if (parsed.data.setupToken !== process.env.SETUP_TOKEN) {
-    return { ok: false, message: "Token setup tidak valid." };
+    return { ok: false, message: t("invalidSetupToken") };
   }
 
   await auth.api.signUpEmail({

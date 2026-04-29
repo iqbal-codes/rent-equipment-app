@@ -50,7 +50,12 @@
     "setupToken": "Setup token",
     "setupTokenInvalid": "Invalid setup token.",
     "signIn": "Sign In",
-    "createAdmin": "Create Admin"
+    "createAdmin": "Create Admin",
+    "invalidCredentials": "Invalid email or password.",
+    "signInFailed": "Sign in failed.",
+    "adminAlreadyExists": "First admin already exists.",
+    "invalidAdminData": "Invalid admin data.",
+    "invalidSetupToken": "Invalid setup token."
   },
   "navigation": {
     "dashboard": "Dashboard",

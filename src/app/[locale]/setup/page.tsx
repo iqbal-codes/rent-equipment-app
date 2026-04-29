@@ -5,12 +5,17 @@ import { db } from "@/db/client";
 import { user } from "@/db/schema";
 import { SetupForm } from "@/features/auth/setup-form";
 
-export default async function SetupPage() {
+export default async function SetupPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const t = await getTranslations("auth");
+  const { locale } = await params;
   const [{ total }] = await db.select({ total: count() }).from(user);
 
   if (total > 0) {
-    redirect("/id/login");
+    redirect(`/${locale}/login`);
   }
 
   return (
