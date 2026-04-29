@@ -1,4 +1,5 @@
 import { AppSidebar } from "@/components/app/app-sidebar";
+import { requireSession } from "@/lib/session";
 
 export default async function AppLayout({
   children,
@@ -8,6 +9,7 @@ export default async function AppLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  await requireSession(locale);
 
   return (
     <div className="flex min-h-screen">

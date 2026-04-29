@@ -2,6 +2,22 @@
   "metadata": {
     "title": "RentalOps Indonesia"
   },
+  "auth": {
+    "signInTitle": "Masuk",
+    "signInDescription": "Masuk untuk mengelola operasional rental.",
+    "setupTitle": "Buat admin pertama",
+    "setupDescription": "Admin pertama digunakan untuk mengelola aplikasi.",
+    "name": "Nama",
+    "nameInvalid": "Nama minimal 2 karakter.",
+    "email": "Email",
+    "emailInvalid": "Email tidak valid.",
+    "password": "Kata sandi",
+    "passwordInvalid": "Kata sandi minimal 8 karakter.",
+    "setupToken": "Token setup",
+    "setupTokenInvalid": "Token setup tidak valid.",
+    "signIn": "Masuk",
+    "createAdmin": "Buat admin"
+  },
   "navigation": {
     "dashboard": "Dashboard",
     "equipment": "Peralatan",
