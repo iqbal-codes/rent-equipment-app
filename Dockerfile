@@ -27,7 +27,7 @@ ENV NODE_ENV=production
 RUN groupadd --gid 1001 --system nodejs && \
     useradd --uid 1001 --system --gid nodejs nodejs
 
-COPY --from=builder --chown=nodejs:nodejs /app/public ./public
+COPY --from=builder --chown=nodejs:nodejs /app/drizzle ./drizzle
 COPY --from=builder --chown=nodejs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nodejs:nodejs /app/.next/static ./.next/static
 

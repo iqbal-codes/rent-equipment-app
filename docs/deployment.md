@@ -48,6 +48,27 @@ docker compose exec app npm run db:migrate
 
 For production deployments, use a reverse proxy (Caddy, Nginx) in front of the Docker containers:
 
+## Security Notes
+
+### Database Port Exposure
+
+The `docker-compose.yml` exposes Postgres on port `5432` for local development convenience. **This is a security risk in production.**
+
+For local development, use `127.0.0.1:5432:5432` instead of `0.0.0.0:5432:5432` to restrict access to localhost only:
+
+```yaml
+ports:
+  - "127.0.0.1:5432:5432"
+```
+
+In production, remove the `ports` section entirely or use a VPN to access managed Postgres.
+
+### Production Database
+
+The `docker-compose.yml` Postgres service is intended for **local development only**. For production, use a managed Postgres provider such as **Neon Serverless Postgres** (or Railway, Supabase, etc.) to avoid running a database container on the VPS.
+
+Update `DATABASE_URL` in your `.env` to point to your managed Postgres instance.
+
 ```nginx
 # Nginx example
 server {

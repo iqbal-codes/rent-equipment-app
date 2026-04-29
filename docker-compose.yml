@@ -9,7 +9,7 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/rentalops
+      - DATABASE_URL=${DATABASE_URL}
       - SETUP_TOKEN=${SETUP_TOKEN:-}
       - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-}
     depends_on:
@@ -23,6 +23,8 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=rentalops
+    # WARNING: Exposing port 5432 publicly is a security risk in production.
+    # Use 127.0.0.1:5432:5432 for local-only access, or remove ports in production.
     ports:
       - "5432:5432"
     volumes:

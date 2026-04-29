@@ -14,11 +14,7 @@ docs
 .opencode
 .worktrees
 *.md
-drizzle.config.ts
 vitest.config.ts
 playwright.config.ts
 biome.json
 components.json
-tailwind.config.ts
-postcss.config.mjs
-tsconfig.json
