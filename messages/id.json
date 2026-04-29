@@ -1,5 +1,14 @@
 {
   "metadata": {
     "title": "RentalOps Indonesia"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "equipment": "Peralatan",
+    "customers": "Pelanggan",
+    "bookings": "Booking",
+    "availability": "Ketersediaan",
+    "settings": "Pengaturan",
+    "brand": "RentalOps"
   }
 }
