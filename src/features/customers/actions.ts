@@ -37,6 +37,7 @@ export async function createCustomerAction(
       phone: parsed.data.phone,
       email: parsed.data.email || null,
       address: parsed.data.address || "",
+      ktpNumber: parsed.data.ktpNumber || null,
       verificationStatus: parsed.data.verificationStatus,
     })
     .returning({ id: customers.id });

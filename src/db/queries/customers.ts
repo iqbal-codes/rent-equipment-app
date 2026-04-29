@@ -1,4 +1,4 @@
-import { and, desc, ilike, sql } from "drizzle-orm";
+import { and, desc, ilike, or, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { customers } from "@/db/schema";
 
@@ -26,9 +26,13 @@ export async function listCustomers(params: ListCustomersParams = {}) {
 
   const conditions = [];
   if (q) {
-    conditions.push(ilike(customers.name, `%${q}%`));
-    conditions.push(ilike(customers.phone, `%${q}%`));
-    conditions.push(ilike(customers.ktpNumber, `%${q}%`));
+    conditions.push(
+      or(
+        ilike(customers.name, `%${q}%`),
+        ilike(customers.phone, `%${q}%`),
+        ilike(customers.ktpNumber, `%${q}%`),
+      ),
+    );
   }
 
   const [sortField, sortDir] = sort.split(".");

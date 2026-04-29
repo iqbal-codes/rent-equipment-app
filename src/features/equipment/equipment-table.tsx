@@ -4,9 +4,13 @@ import {
   type ColumnDef,
   flexRender,
   getCoreRowModel,
+  getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { ArrowUpDown } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useState, useTransition } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -31,6 +35,7 @@ type EquipmentTableProps = {
   total: number;
   page: number;
   perPage: number;
+  sort: string;
 };
 
 const statusColors = {
@@ -44,17 +49,68 @@ export function EquipmentTable({
   total,
   page,
   perPage,
+  sort,
 }: EquipmentTableProps) {
   const t = useTranslations("equipment");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [_isPending, startTransition] = useTransition();
+  const [sorting, setSorting] = useState<{ id: string; desc: boolean }[]>(
+    sort
+      ? [{ id: sort.split(".")[0], desc: sort.split(".")[1] === "desc" }]
+      : [],
+  );
 
   const columns: ColumnDef<EquipmentRow>[] = [
     {
       accessorKey: "code",
-      header: t("equipmentCode"),
+      header: ({ column }) => (
+        <button
+          type="button"
+          className="flex items-center gap-1 hover:underline"
+          onClick={() => {
+            const newSort =
+              column.id === sort.split(".")[0]
+                ? sort.split(".")[1] === "asc"
+                  ? "code.desc"
+                  : "code.asc"
+                : "code.asc";
+            const params = new URLSearchParams(searchParams.toString());
+            params.set("sort", newSort);
+            startTransition(() => {
+              router.push(`?${params.toString()}`);
+            });
+          }}
+        >
+          {t("equipmentCode")}
+          <ArrowUpDown className="h-4 w-4 shrink-0" />
+        </button>
+      ),
     },
     {
       accessorKey: "name",
-      header: t("equipmentName"),
+      header: ({ column }) => (
+        <button
+          type="button"
+          className="flex items-center gap-1 hover:underline"
+          onClick={() => {
+            const newSort =
+              column.id === sort.split(".")[0]
+                ? sort.split(".")[1] === "asc"
+                  ? "name.desc"
+                  : "name.asc"
+                : "name.asc";
+            const params = new URLSearchParams(searchParams.toString());
+            params.set("sort", newSort);
+            startTransition(() => {
+              router.push(`?${params.toString()}`);
+            });
+          }}
+        >
+          {t("equipmentName")}
+          <ArrowUpDown className="h-4 w-4 shrink-0" />
+        </button>
+      ),
     },
     {
       accessorKey: "category",
@@ -62,7 +118,28 @@ export function EquipmentTable({
     },
     {
       accessorKey: "dailyRate",
-      header: t("dailyRate"),
+      header: ({ column }) => (
+        <button
+          type="button"
+          className="flex items-center gap-1 hover:underline"
+          onClick={() => {
+            const newSort =
+              column.id === sort.split(".")[0]
+                ? sort.split(".")[1] === "asc"
+                  ? "dailyRate.desc"
+                  : "dailyRate.asc"
+                : "dailyRate.asc";
+            const params = new URLSearchParams(searchParams.toString());
+            params.set("sort", newSort);
+            startTransition(() => {
+              router.push(`?${params.toString()}`);
+            });
+          }}
+        >
+          {t("dailyRate")}
+          <ArrowUpDown className="h-4 w-4 shrink-0" />
+        </button>
+      ),
       cell: ({ row }) => `Rp ${row.original.dailyRate.toLocaleString("id-ID")}`,
     },
     {
@@ -80,6 +157,9 @@ export function EquipmentTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    state: { sorting },
+    onSortingChange: setSorting,
   });
 
   return (

@@ -5,10 +5,15 @@ import { CustomerForm } from "@/features/customers/customer-form";
 import { CustomerTable } from "@/features/customers/customer-table";
 import { customerSearchParamsCache } from "@/features/customers/search-params";
 
-export default async function CustomersPage() {
+export default async function CustomersPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const t = await getTranslations("customers");
-  const searchParams = await customerSearchParamsCache.parse({});
-  const { rows, total } = await listCustomers(searchParams);
+  const params = await searchParams;
+  const parsed = await customerSearchParamsCache.parse(params);
+  const { rows, total } = await listCustomers(parsed);
 
   return (
     <div className="space-y-6">
@@ -20,8 +25,9 @@ export default async function CustomersPage() {
       <CustomerTable
         data={rows}
         total={total}
-        page={searchParams.page}
-        perPage={searchParams.perPage}
+        page={parsed.page}
+        perPage={parsed.perPage}
+        sort={parsed.sort}
       />
     </div>
   );

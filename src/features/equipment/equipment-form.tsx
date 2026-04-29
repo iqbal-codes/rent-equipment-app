@@ -3,6 +3,7 @@
 import { useForm } from "@tanstack/react-form";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { z } from "zod";
 import { SubmitButton } from "@/components/app/submit-button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,15 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { createEquipmentAction } from "./actions";
 
+const equipmentSchema = z.object({
+  name: z.string().min(1),
+  code: z.string().min(1),
+  category: z.string().min(1),
+  dailyRate: z.number().int().min(0),
+  status: z.enum(["available", "maintenance", "inactive"]),
+  description: z.string(),
+});
+
 export function EquipmentForm() {
   const t = useTranslations("equipment");
   const [error, setError] = useState<string | null>(null);
@@ -28,6 +38,9 @@ export function EquipmentForm() {
       dailyRate: 0,
       status: "available",
       description: "",
+    },
+    validators: {
+      onSubmit: equipmentSchema,
     },
     onSubmit: async ({ value }) => {
       setError(null);

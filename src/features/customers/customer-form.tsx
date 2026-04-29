@@ -3,6 +3,7 @@
 import { useForm } from "@tanstack/react-form";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { z } from "zod";
 import { SubmitButton } from "@/components/app/submit-button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,15 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { createCustomerAction } from "./actions";
 
+const customerSchema = z.object({
+  name: z.string().min(1),
+  phone: z.string().min(1),
+  email: z.string().email().or(z.literal("")),
+  address: z.string().or(z.literal("")),
+  ktpNumber: z.string().or(z.literal("")),
+  verificationStatus: z.enum(["unverified", "verified", "documents_received"]),
+});
+
 export function CustomerForm() {
   const t = useTranslations("customers");
   const [error, setError] = useState<string | null>(null);
@@ -28,6 +38,9 @@ export function CustomerForm() {
       address: "",
       ktpNumber: "",
       verificationStatus: "unverified",
+    },
+    validators: {
+      onSubmit: customerSchema,
     },
     onSubmit: async ({ value }) => {
       setError(null);
