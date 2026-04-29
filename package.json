@@ -49,12 +49,12 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@vitejs/plugin-react": "latest",
-    "autoprefixer": "latest",
+    "autoprefixer": "^10.4.0",
     "drizzle-kit": "latest",
     "jsdom": "latest",
-    "postcss": "latest",
-    "tailwindcss": "latest",
-    "tailwindcss-animate": "latest",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "tailwindcss-animate": "^1.0.7",
     "typescript": "latest",
     "vitest": "latest"
   }
