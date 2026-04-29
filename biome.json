@@ -6,6 +6,7 @@
     "rules": { "recommended": true },
     "includes": ["src/**", "biome.json", "drizzle.config.ts", "messages/**"]
   },
+
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -24,6 +25,17 @@
         "rules": {
           "suspicious": {
             "noUnknownAtRules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off",
+            "useSemanticElements": "off"
           }
         }
       }
