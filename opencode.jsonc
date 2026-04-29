@@ -8,11 +8,7 @@
   "share": "manual",
 
   // AGENTS.md is the main project operating manual.
-  "instructions": [
-    "AGENTS.md",
-    "docs/factory/*.md",
-    "docs/workflows/*.md"
-  ],
+  "instructions": ["AGENTS.md", "docs/factory/*.md", "docs/workflows/*.md"],
 
   // Conservative defaults for a reusable template. Agent-specific frontmatter
   // can narrow or expand these permissions by role.

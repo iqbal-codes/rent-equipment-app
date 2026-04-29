@@ -1,42 +1,58 @@
-# software-factory-base
+# RentalOps Indonesia
 
-A language- and framework-agnostic OpenCode template for starting projects with agentic engineering built in.
+Admin-only equipment rental management for Indonesian small businesses.
 
-This template does not choose an application stack for you. It provides the agent roles, workflows, documentation structure, OpenCode configuration, and GitHub automation needed to choose and evolve the right stack per project.
+## Tech Stack
 
-## What This Includes
+- **Framework**: Next.js 16 (App Router)
+- **Database**: Neon Serverless Postgres with Drizzle ORM
+- **Auth**: Better Auth
+- **UI**: shadcn/ui + Tailwind CSS
+- **Internationalization**: next-intl (Indonesian-first)
+- **Forms**: TanStack Form + Zod
+- **Linting/Formatting**: Biome
+- **URL State**: nuqs
 
-- One primary `orchestrator` agent.
-- Specialist subagents for architecture, planning, building, testing, review, security, documentation, maintenance, and triage.
-- Superpowers-backed development workflows.
-- Factory-specific local skills for stack selection, project bootstrap, and GitHub automation.
-- Optional Context7 MCP configuration for current documentation research.
-- GitHub Actions workflows for `/oc` or `/opencode` work requests and PR review.
-- Optional examples for issue triage and scheduled maintenance.
+## Quick Start
 
-## Start Here
+```bash
+# Clone the repository
+git clone <repository-url>
+cd equipment-rental-mvp
 
-1. Read `AGENTS.md`.
-2. Open the project with OpenCode.
-3. Use the `orchestrator` agent for normal prompts.
-4. For vague or strategic work, expect the orchestrator to ask one question at a time.
-5. For new architectures or dependencies, expect the architect to research current docs before proposing a path.
+# Install dependencies
+npm install
 
-## Important Docs
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your values
 
-- `docs/factory/operating-modes.md`
-- `docs/factory/agent-routing.md`
-- `docs/factory/opencode.md`
-- `docs/factory/github-automation.md`
-- `docs/factory/knowledge-maintenance.md`
-- `docs/workflows/new-project-bootstrap.md`
-- `docs/workflows/development-lifecycle.md`
+# Start with Docker
+docker compose up -d
 
-## GitHub Automation
+# Run database migrations
+docker compose exec app npm run db:migrate
 
-The default workflows support:
+# Create first admin at http://localhost:3000/id/setup
+```
 
-- `/oc` or `/opencode` comments on issues and PRs.
-- Automated PR review.
+## Development
 
-See `docs/factory/github-automation.md` before enabling automation on a real repository.
+```bash
+npm run dev        # Start dev server
+npm run build      # Build for production
+npm run typecheck  # Type check
+npm run lint       # Lint with Biome
+npm run test       # Run unit tests
+npm run test:e2e   # Run E2E tests
+```
+
+## Deployment
+
+See [docs/deployment.md](docs/deployment.md) for full deployment guide including:
+
+- VPS setup with Docker
+- Environment configuration
+- Database migrations
+- SSL/TLS with reverse proxy
+- Troubleshooting
