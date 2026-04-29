@@ -1,4 +1,4 @@
-import { desc, sql } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { bookingItems, bookings, customers, equipment } from "@/db/schema";
 
@@ -41,55 +41,61 @@ export async function listBookings(params: ListBookingsParams = {}) {
       endDate: bookings.rentalEnd,
       status: bookings.bookingStatus,
       createdAt: bookings.createdAt,
+      equipmentNames: sql<string[]>`array_agg(distinct ${equipment.name})`,
     })
     .from(bookings)
     .innerJoin(customers, sql`${bookings.customerId} = ${customers.id}`)
+    .leftJoin(bookingItems, eq(bookingItems.bookingId, bookings.id))
+    .leftJoin(equipment, eq(bookingItems.equipmentId, equipment.id))
+    .groupBy(bookings.id, customers.name, customers.phone)
     .orderBy(orderBy)
     .limit(perPage)
     .offset(offset);
 
-  const bookingRows = await Promise.all(
-    rows.map(async (row) => {
-      const items = await db
-        .select({ equipmentName: equipment.name })
-        .from(bookingItems)
-        .innerJoin(
-          equipment,
-          sql`${bookingItems.equipmentId} = ${equipment.id}`,
-        )
-        .where(sql`${bookingItems.bookingId} = ${row.id}`);
+  const priceRows = await db
+    .select({
+      bookingId: bookingItems.bookingId,
+      dailyRate: equipment.dailyRate,
+    })
+    .from(bookingItems)
+    .leftJoin(equipment, eq(bookingItems.equipmentId, equipment.id))
+    .where(
+      sql`${bookingItems.bookingId} IN (${sql.join(
+        rows.map((r) => sql`${r.id}`),
+        sql`, `,
+      )})`,
+    );
 
-      const equipmentNames = items.map((i) => i.equipmentName);
+  const priceMap = new Map<string, number>();
+  for (const row of rows) {
+    const start =
+      row.startDate instanceof Date ? row.startDate : new Date(row.startDate);
+    const end =
+      row.endDate instanceof Date ? row.endDate : new Date(row.endDate);
+    const dayCount = Math.ceil(
+      (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
+    );
+    const equipPrices = priceRows
+      .filter((pr) => pr.bookingId === row.id && pr.dailyRate != null)
+      .map((pr) => pr.dailyRate as number);
+    const totalPrice = equipPrices.reduce(
+      (sum, rate) => sum + rate * dayCount,
+      0,
+    );
+    priceMap.set(row.id, totalPrice);
+  }
 
-      const start =
-        row.startDate instanceof Date ? row.startDate : new Date(row.startDate);
-      const end =
-        row.endDate instanceof Date ? row.endDate : new Date(row.endDate);
-      const dayCount = Math.ceil(
-        (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
-      );
-
-      const equipRecords = await db
-        .select({ dailyRate: equipment.dailyRate })
-        .from(bookingItems)
-        .innerJoin(
-          equipment,
-          sql`${bookingItems.equipmentId} = ${equipment.id}`,
-        )
-        .where(sql`${bookingItems.bookingId} = ${row.id}`);
-
-      const totalPrice = equipRecords.reduce(
-        (sum, e) => sum + e.dailyRate * dayCount,
-        0,
-      );
-
-      return {
-        ...row,
-        equipmentNames,
-        totalPrice,
-      } as BookingRow;
-    }),
-  );
+  const bookingRows: BookingRow[] = rows.map((row) => ({
+    id: row.id,
+    customerName: row.customerName ?? "",
+    customerPhone: row.customerPhone ?? "",
+    equipmentNames: row.equipmentNames ?? [],
+    startDate: row.startDate,
+    endDate: row.endDate,
+    status: row.status,
+    totalPrice: priceMap.get(row.id) ?? 0,
+    createdAt: row.createdAt,
+  }));
 
   const [countResult] = await db
     .select({ count: sql<number>`count(*)` })

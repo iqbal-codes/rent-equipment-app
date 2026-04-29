@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, gte, lte, ne, or, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, lt, ne, sql } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db/client";
@@ -9,8 +9,8 @@ import { bookingItems, bookings, customers, equipment } from "@/db/schema";
 const createBookingSchema = z.object({
   customerId: z.string().uuid(),
   equipmentIds: z.array(z.string().uuid()).min(1),
-  startDate: z.string(),
-  endDate: z.string(),
+  startDate: z.string().datetime(),
+  endDate: z.string().datetime(),
   notes: z.string().optional(),
 });
 
@@ -32,20 +32,8 @@ async function isAvailable(
       and(
         eq(bookingItems.equipmentId, equipmentId),
         ne(bookings.bookingStatus, "cancelled"),
-        or(
-          and(
-            lte(bookings.rentalStart, startDate),
-            gte(bookings.rentalEnd, startDate),
-          ),
-          and(
-            lte(bookings.rentalStart, endDate),
-            gte(bookings.rentalEnd, endDate),
-          ),
-          and(
-            lte(bookings.rentalStart, startDate),
-            gte(bookings.rentalEnd, endDate),
-          ),
-        ),
+        lt(bookings.rentalStart, endDate),
+        gt(bookings.rentalEnd, startDate),
       ),
     )
     .limit(1);
@@ -67,6 +55,13 @@ export async function createBookingAction(
   const rentalStart = new Date(startDate);
   const rentalEnd = new Date(endDate);
 
+  if (
+    Number.isNaN(rentalStart.getTime()) ||
+    Number.isNaN(rentalEnd.getTime())
+  ) {
+    return { ok: false, message: t("invalidBookingData") };
+  }
+
   if (rentalStart >= rentalEnd) {
     return { ok: false, message: t("invalidBookingData") };
   }
@@ -81,16 +76,18 @@ export async function createBookingAction(
     return { ok: false, message: t("customerNotFound") };
   }
 
-  for (const eId of equipmentIds) {
-    const [eqRec] = await db
-      .select({ id: equipment.id })
-      .from(equipment)
-      .where(eq(equipment.id, eId))
-      .limit(1);
+  const eqRecords = await db
+    .select({ id: equipment.id, status: equipment.status })
+    .from(equipment)
+    .where(inArray(equipment.id, equipmentIds));
 
-    if (!eqRec) {
-      return { ok: false, message: t("equipmentNotFound") };
-    }
+  if (eqRecords.length !== equipmentIds.length) {
+    return { ok: false, message: t("equipmentNotFound") };
+  }
+
+  const unavailable = eqRecords.some((e) => e.status !== "available");
+  if (unavailable) {
+    return { ok: false, message: t("equipmentUnavailable") };
   }
 
   const result = await db.transaction(async (tx) => {

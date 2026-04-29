@@ -15,11 +15,13 @@ export default async function BookingsPage({
   const t = await getTranslations("bookings");
   const params = await searchParams;
   const parsed = await bookingsSearchParamsCache.parse(params);
-  const [{ rows }, customersResult, equipmentResult] = await Promise.all([
-    listBookings(parsed),
-    listCustomers({ perPage: 100 }),
-    listEquipment({ status: "available", perPage: 100 }),
-  ]);
+  const [{ rows, total }, customersResult, equipmentResult] = await Promise.all(
+    [
+      listBookings(parsed),
+      listCustomers({ perPage: 100 }),
+      listEquipment({ status: "available", perPage: 100 }),
+    ],
+  );
 
   return (
     <div className="space-y-6">
@@ -37,12 +39,7 @@ export default async function BookingsPage({
       />
       <BookingTable
         data={rows}
-        total={
-          parsed.page * parsed.perPage >=
-          rows.length + (parsed.page - 1) * parsed.perPage
-            ? (parsed.page - 1) * parsed.perPage + rows.length
-            : 0
-        }
+        total={total}
         page={parsed.page}
         perPage={parsed.perPage}
         sort={parsed.sort}

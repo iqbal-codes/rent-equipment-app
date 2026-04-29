@@ -135,7 +135,7 @@ export function BookingTable({
       accessorKey: "totalPrice",
       header: t("totalAmount"),
       cell: ({ row }) =>
-        `Rp ${row.original.totalPrice.toLocaleString("id-ID")}`,
+        t("price", { value: row.original.totalPrice.toLocaleString("id-ID") }),
     },
   ];
 

@@ -18,10 +18,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { createBookingAction } from "./actions";
 
 const bookingSchema = z.object({
-  customerId: z.string().min(1),
-  equipmentIds: z.array(z.string()).min(1),
-  startDate: z.string().min(1),
-  endDate: z.string().min(1),
+  customerId: z.string().uuid(),
+  equipmentIds: z.array(z.string().uuid()).min(1),
+  startDate: z.string(),
+  endDate: z.string(),
   notes: z.string(),
 });
 

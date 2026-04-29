@@ -173,7 +173,8 @@
     "selectCustomer": "Pilih Pelanggan",
     "showing": "Menampilkan",
     "of": "dari",
-    "noResults": "Tidak ada booking ditemukan"
+    "noResults": "Tidak ada booking ditemukan",
+    "price": "Rp {{value}}"
   },
   "availability": {
     "title": "Ketersediaan",
