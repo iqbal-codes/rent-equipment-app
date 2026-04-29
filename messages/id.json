@@ -103,6 +103,7 @@
   },
   "customers": {
     "title": "Pelanggan",
+    "customerDescription": "Kelola daftar pelanggan Anda",
     "addCustomer": "Tambah Pelanggan",
     "editCustomer": "Edit Pelanggan",
     "customerName": "Nama Pelanggan",
@@ -120,9 +121,16 @@
     "verificationStatus": "Status Verifikasi",
     "verified": "Terverifikasi",
     "unverified": "Belum Terverifikasi",
+    "documentsReceived": "Dokumen Diterima",
     "operationalNotes": "Catatan Operasional",
     "deleteCustomer": "Hapus Pelanggan",
-    "deleteConfirm": "Apakah Anda yakin ingin menghapus pelanggan ini?"
+    "deleteConfirm": "Apakah Anda yakin ingin menghapus pelanggan ini?",
+    "invalidCustomerData": "Data pelanggan tidak valid",
+    "addCustomerSuccess": "Pelanggan berhasil ditambahkan",
+    "showing": "Menampilkan",
+    "of": "dari",
+    "noResults": "Tidak ada pelanggan ditemukan",
+    "createdAt": "Dibuat"
   },
   "bookings": {
     "title": "Booking",

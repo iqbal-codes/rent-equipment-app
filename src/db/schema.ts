@@ -63,9 +63,9 @@ export const verification = pgTable("verification", {
 });
 
 export const verificationStatusEnum = pgEnum("verification_status", [
-  "not_checked",
+  "unverified",
   "verified",
-  "rejected",
+  "documents_received",
 ]);
 export const equipmentStatusEnum = pgEnum("equipment_status", [
   "available",
@@ -102,10 +102,12 @@ export const customers = pgTable(
     id: uuid("id").defaultRandom().primaryKey(),
     name: varchar("name", { length: 160 }).notNull(),
     phone: varchar("phone", { length: 40 }).notNull(),
-    address: text("address").notNull(),
+    email: varchar("email", { length: 255 }),
+    address: text("address"),
+    ktpNumber: varchar("ktp_number", { length: 50 }),
     verificationStatus: verificationStatusEnum("verification_status")
       .notNull()
-      .default("not_checked"),
+      .default("unverified"),
     depositAmount: integer("deposit_amount").notNull().default(0),
     collateralNote: text("collateral_note"),
     notes: text("notes"),

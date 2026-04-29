@@ -103,6 +103,7 @@
   },
   "customers": {
     "title": "Customers",
+    "customerDescription": "Manage your customer list",
     "addCustomer": "Add Customer",
     "editCustomer": "Edit Customer",
     "customerName": "Customer Name",
@@ -120,9 +121,16 @@
     "verificationStatus": "Verification Status",
     "verified": "Verified",
     "unverified": "Unverified",
+    "documentsReceived": "Documents Received",
     "operationalNotes": "Operational Notes",
     "deleteCustomer": "Delete Customer",
-    "deleteConfirm": "Are you sure you want to delete this customer?"
+    "deleteConfirm": "Are you sure you want to delete this customer?",
+    "invalidCustomerData": "Invalid customer data",
+    "addCustomerSuccess": "Customer added successfully",
+    "showing": "Showing",
+    "of": "of",
+    "noResults": "No customers found",
+    "createdAt": "Created"
   },
   "bookings": {
     "title": "Bookings",
