@@ -129,7 +129,8 @@ export default async function DashboardPage() {
                               | "statusDraft"
                               | "statusQuoted"
                               | "statusConfirmed"
-                              | "statusCancelled",
+                              | "statusCancelled"
+                              | "statusCompleted",
                           )}
                         </Badge>
                       </TableCell>

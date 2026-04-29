@@ -152,7 +152,7 @@ export async function getRecentBookings(limit = 5): Promise<BookingRow[]> {
       equipmentNames: row.equipmentNames ?? [],
       startDate: row.startDate,
       endDate: row.endDate,
-      status: row.status as "draft" | "quoted" | "confirmed" | "cancelled",
+      status: row.status as BookingRow["status"],
       totalPrice,
       createdAt: row.createdAt,
     };
@@ -225,7 +225,7 @@ export async function getUpcomingReturns(limit = 5): Promise<BookingRow[]> {
       equipmentNames: row.equipmentNames ?? [],
       startDate: row.startDate,
       endDate: row.endDate,
-      status: row.status as "draft" | "quoted" | "confirmed" | "cancelled",
+      status: row.status as BookingRow["status"],
       totalPrice,
       createdAt: row.createdAt,
     };

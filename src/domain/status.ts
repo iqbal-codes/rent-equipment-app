@@ -1,4 +1,9 @@
-export type BookingStatus = "draft" | "quoted" | "confirmed" | "cancelled";
+export type BookingStatus =
+  | "draft"
+  | "quoted"
+  | "confirmed"
+  | "cancelled"
+  | "completed";
 export type PickupStatus = "not_picked_up" | "picked_up";
 export type ReturnStatus =
   | "not_returned"
@@ -15,8 +20,9 @@ export type InvoiceStatus =
 const bookingTransitions: Record<BookingStatus, BookingStatus[]> = {
   draft: ["quoted", "cancelled"],
   quoted: ["confirmed", "cancelled"],
-  confirmed: ["cancelled"],
+  confirmed: ["cancelled", "completed"],
   cancelled: [],
+  completed: [],
 };
 const pickupTransitions: Record<PickupStatus, PickupStatus[]> = {
   not_picked_up: ["picked_up"],
