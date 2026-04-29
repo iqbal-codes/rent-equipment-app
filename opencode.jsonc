@@ -1,0 +1,63 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Use the orchestrator as the single primary entrypoint.
+  "default_agent": "orchestrator",
+
+  // Keep sharing manual so sessions are not published unless requested.
+  "share": "manual",
+
+  // AGENTS.md is the main project operating manual.
+  "instructions": [
+    "AGENTS.md",
+    "docs/factory/*.md",
+    "docs/workflows/*.md"
+  ],
+
+  // Conservative defaults for a reusable template. Agent-specific frontmatter
+  // can narrow or expand these permissions by role.
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "webfetch": "ask",
+    "websearch": "ask",
+    "skill": {
+      "*": "ask",
+      "stack-selection": "allow",
+      "opencode-project-bootstrap": "allow",
+      "github-automation": "allow",
+      "superpowers:*": "allow"
+    }
+  },
+
+  // Optional Context7 MCP example for current documentation research.
+  // Set CONTEXT7_API_KEY in your environment if your Context7 account requires it.
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+      },
+      "enabled": true
+    }
+  },
+
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      "node_modules/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".next/**",
+      ".turbo/**"
+    ]
+  },
+
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 10000
+  }
+}

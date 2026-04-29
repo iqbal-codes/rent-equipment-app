@@ -1,0 +1,32 @@
+name: opencode-issue-triage
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Triage issue with OpenCode
+        uses: anomalyco/opencode/github@latest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        with:
+          model: anthropic/claude-sonnet-4-20250514
+          agent: orchestrator
+          share: false
+          prompt: |
+            Use the triage agent to classify this issue.
+            Ask for missing information when the issue is vague.
+            Do not implement changes from this workflow.
+            Do not close the issue.
